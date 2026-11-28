@@ -32,6 +32,9 @@ fun LogginScreen(){
 
     var modal by remember { mutableStateOf(false) }
 
+    val usuarioCorrecto = "luis"
+    val passwordCorrecto = "1234"
+
     Column(modifier = Modifier.fillMaxSize()
         .padding(24.dp),
         verticalArrangement = Arrangement.Center,
@@ -56,9 +59,10 @@ fun LogginScreen(){
                 contentDescription = "inputPassword"
             }  )
 
+
             Button(
                 onClick = {
-                    if (usuario == "luis" && pwd == "1234"){
+                    if (usuario == usuarioCorrecto && pwd == passwordCorrecto){
                         print("contraseña correcta")
                     } else{
                         modal = true
