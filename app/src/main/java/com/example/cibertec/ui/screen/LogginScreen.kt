@@ -74,9 +74,15 @@ fun LogginScreen(){
 
         if (modal) {
             AlertDialog( onDismissRequest = { modal = false },
-                title = { Text("Error de acceso") },
-                text = { Text("Usuario o contraseña incorrectos") },
-                confirmButton = { TextButton(onClick = { modal = false }) { Text("Aceptar") } } )
+                title = { Text("Error de acceso", modifier = Modifier.semantics{
+                    contentDescription = "textoAlerta"
+                }) },
+                text = { Text("Usuario o contraseña incorrectos" , modifier = Modifier.semantics{
+                    contentDescription = "mensajeError"
+                }) },
+                confirmButton = { TextButton(onClick = { modal = false }) { Text("Aceptar",  modifier = Modifier.semantics{
+                    contentDescription = "botonConfirmar"
+                }) } } )
         }
     }
 
