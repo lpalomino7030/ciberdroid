@@ -1,13 +1,18 @@
 package com.example.cibertec.ui.screen
 
+import android.app.AlertDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,6 +43,7 @@ fun LogginScreen(){
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
             ) {
+
             Text(text = "loggin", fontSize = 28.sp, modifier = Modifier.semantics{
                 contentDescription = "tituloLoggin"
             })
@@ -49,8 +55,29 @@ fun LogginScreen(){
             OutlinedTextField(value = pwd, onValueChange = { pwd = it }, label = { Text("Password") }, modifier = Modifier.fillMaxWidth().semantics{
                 contentDescription = "inputPassword"
             }  )
+
+            Button(
+                onClick = {
+                    if (usuario == "luis" && pwd == "1234"){
+                        print("contraseña correcta")
+                    } else{
+                        modal = true
+                    }
+                },
+                modifier = Modifier.fillMaxWidth().semantics{
+                    contentDescription = "buttonIngresar"
+                }
+            ) {
+                Text("Inciar Sesion")
+            }
         }
 
+        if (modal) {
+            AlertDialog( onDismissRequest = { modal = false },
+                title = { Text("Error de acceso") },
+                text = { Text("Usuario o contraseña incorrectos") },
+                confirmButton = { TextButton(onClick = { modal = false }) { Text("Aceptar") } } )
+        }
     }
 
 
