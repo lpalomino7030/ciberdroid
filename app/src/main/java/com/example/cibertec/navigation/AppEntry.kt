@@ -18,4 +18,7 @@ fun AppEntry (){
         print("debe logearse")
     }
 
+
+
+
 }
